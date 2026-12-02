@@ -1,10 +1,10 @@
--- The window: creating it, its pages (one for each stance, and the settings), and
+-- The window: creating it, its pages (one for each stance, the extras, and the settings), and
 -- filling it again when something changed.
 local _, ns = ...
 local UI = ns.UI
 local AceGUI = LibStub("AceGUI-3.0")
 
-local SETTINGS = "Settings"
+local EXTRAS, SETTINGS = "Extras", "Settings"
 local RAIL_HEAD = "The stance you stay in"
 
 -- The pages of the side rail: a stance's page is named after the stance.
@@ -13,6 +13,7 @@ local function RailItems()
     for number, stance in ipairs(ns.STANCES) do
         items[number] = { name = stance.label, icon = stance.icon, tip = "Macros for a warrior who stays in " .. stance.name .. "." }
     end
+    items[#items + 1] = { name = EXTRAS, icon = "Interface\\Icons\\INV_Misc_Book_11", tip = "Suggested macros that pick between abilities for you: a gap closer, an interrupt, a mouseover taunt and more." }
     items[#items + 1] = { name = SETTINGS, icon = "Interface\\Icons\\Trade_Engineering", tip = "The window's look, where macros are saved, and the minimap button." }
     return items
 end
@@ -42,6 +43,8 @@ function ns.Populate()
     local stance = OpenStance()
     if stance then
         UI.StancePage(body, stance)
+    elseif db.page == EXTRAS then
+        UI.ExtrasPage(body)
     else
         db.page = SETTINGS
         UI.SettingsPage(body)

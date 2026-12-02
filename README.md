@@ -20,10 +20,20 @@ the nearest stance that works when it doesn't.
 ## Use
 
 - `/mw` (or the minimap button) opens the window. `/mw battle`, `/mw defensive`,
-  `/mw berserker` and `/mw settings` open a page.
-- **Make all** writes every macro on the page for the abilities in your spellbook.
+  `/mw berserker`, `/mw extras` and `/mw settings` open a page.
+- **Make all** writes every macro on the page for the abilities in your spellbook, then
+  asks to reload: the game only saves macros when the interface is loaded again.
 - Click a row to make its macro. Click it again to pick the macro up and drop it on a bar.
 - Shift-click writes a macro again. Right-click deletes it.
+
+## Extras
+
+The Extras page suggests macros that pick between abilities for you, whatever your
+primary stance: a gap closer (Charge out of combat, Intercept in combat), an interrupt
+(Pummel or Shield Bash), a mouseover Taunt, Taunt or Mocking Blow, Overpower or Revenge,
+the big cooldown of your stance, an area key, a rage dump, shouts, Victory Rush with
+auto-targeting, and Intimidating Shout that stops your attack. They are in
+`Data/Extras.lua`.
 
 ## Names
 

@@ -2,7 +2,7 @@
 ## Title: MacroWarrior
 ## Notes: Stance macros for warriors. Pick the stance you stay in, and get one macro for every ability that needs a stance. /mw to open.
 ## Author: PerfectionVR
-## Version: 1.0.0
+## Version: 1.1.0
 ## X-License: MIT
 ## X-Website: https://github.com/PerfectionVR/MacroWarrior
 ## Category-enUS: Combat
@@ -23,6 +23,7 @@ Core\Addon.lua
 
 # What a warrior can cast, and the stances it takes
 Data\Abilities.lua
+Data\Extras.lua
 Core\Game.lua
 Core\Macros.lua
 
@@ -34,7 +35,10 @@ UI\WindowMinimize.lua
 UI\WindowRail.lua
 UI\Window.lua
 UI\Parts.lua
+UI\Reload.lua
+UI\MacroRows.lua
 UI\StancePage.lua
+UI\ExtrasPage.lua
 UI\SettingsPage.lua
 UI\Main.lua
 UI\Minimap.lua

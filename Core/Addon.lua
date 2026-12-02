@@ -15,7 +15,7 @@ end
 
 -- The saved settings; anything missing from a saved copy is filled in at login.
 ns.defaults = {
-    page = "Battle",        -- the page that is open: a stance, or "Settings"
+    page = "Battle",        -- the page that is open: a stance, "Extras" or "Settings"
     perCharacter = false,   -- new macros go to this character's own macros
     shortNames = false,     -- set once the game turns out to cut long macro names
     themePreset = "DARK",

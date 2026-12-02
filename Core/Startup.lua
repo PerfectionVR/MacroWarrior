@@ -29,11 +29,12 @@ local function Start()
 end
 
 -- /mw            show or hide the window
--- /mw battle     (or defensive, berserker, settings) open that page
+-- /mw battle     (or defensive, berserker, extras, settings) open that page
 local PAGES = {
     battle = "Battle", bat = "Battle",
     defensive = "Defensive", defense = "Defensive", def = "Defensive", prot = "Defensive",
     berserker = "Berserker", zerk = "Berserker", fury = "Berserker",
+    extras = "Extras", extra = "Extras",
     settings = "Settings", config = "Settings", options = "Settings",
 }
 
@@ -46,7 +47,7 @@ SlashCmdList.MACROWARRIOR = function(message)
     elseif PAGES[word] then
         ns.ShowPage(PAGES[word])
     else
-        ns.Print("/mw shows or hides the window. /mw battle, /mw defensive, /mw berserker and /mw settings open a page.")
+        ns.Print("/mw shows or hides the window. /mw battle, /mw defensive, /mw berserker, /mw extras and /mw settings open a page.")
     end
 end
 

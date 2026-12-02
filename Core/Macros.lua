@@ -1,15 +1,18 @@
 -- The macros themselves: what one is called, what it says, and making, finding and
 -- deleting it.
 --
--- A macro belongs to an ability and a primary stance (the stance you stay in). It
--- casts the ability when your current stance allows it; otherwise it switches to
--- your primary stance, or, when the ability can't be used there, to the stance that
--- can. Press it again after the switch to cast.
+-- A stance macro belongs to an ability and a primary stance (the stance you stay
+-- in). It casts the ability when your current stance allows it; otherwise it
+-- switches to your primary stance, or, when the ability can't be used there, to the
+-- stance that can. Press it again after the switch to cast.
 --
 --   Overpower Defense       #showtooltip Overpower
 --                           /cast [stance:1] Overpower; Battle Stance
 --   Hamstring Berserker     #showtooltip Hamstring
 --                           /cast [stance:1/3] Hamstring; Berserker Stance
+--
+-- The game only writes macros to disk when the interface is loaded again or you log
+-- out, so ns.unsaved is set by every change (UI/Reload.lua offers the reload).
 local _, ns = ...
 
 local ICON = 134400     -- the question mark: #showtooltip then shows the ability's icon
@@ -39,7 +42,7 @@ function ns.MacroBody(ability, primary, stances)
 end
 
 -- The full name ("Overpower Berserker") and the one that fits the game's limit
--- ("Overpower Zerk"). The full name is used unless the game cuts it (see MakeMacro).
+-- ("Overpower Zerk"). The full name is used unless the game cuts it (see WriteMacro).
 function ns.MacroNames(ability, primary)
     local stance = ns.STANCES[primary]
     local full = ability.name .. " " .. stance.suffix
@@ -52,9 +55,15 @@ function ns.MacroNames(ability, primary)
     return full, cut .. " " .. stance.cut
 end
 
--- The macro's place in the game's list and its name there, or nil.
-function ns.FindMacro(ability, primary)
-    local full, short = ns.MacroNames(ability, primary)
+-- In the text of an extra macro (Data/Extras.lua), $1, $2 and $3 stand for the
+-- numbers of Battle, Defensive and Berserker Stance on the stance bar.
+function ns.FillStances(text)
+    return (text:gsub("%$(%d)", function(number) return tostring(ns.StanceIndex(tonumber(number))) end))
+end
+
+-- The macro's place in the game's list and its name there, or nil. A macro goes by
+-- its full name, or by its short one where the game cuts names.
+function ns.FindMacro(full, short)
     for _, name in ipairs({ full, short }) do
         local index = GetMacroIndexByName(name)
         if index and index > 0 then return index, name end
@@ -64,13 +73,11 @@ end
 
 -- Makes the macro, or rewrites it when it is there already. Returns true and its
 -- name, or false and why not.
-function ns.MakeMacro(ability, primary, stances)
+function ns.WriteMacro(full, short, body)
     if InCombatLockdown() then return false, "Macros can't be changed in combat." end
     local db = ns.db
-    local full, short = ns.MacroNames(ability, primary)
-    local body = ns.MacroBody(ability, primary, stances)
     local want = db.shortNames and short or full
-    local index = ns.FindMacro(ability, primary)
+    local index = ns.FindMacro(full, short)
     if index then
         local ok, moved = pcall(EditMacro, index, want, ICON, body)
         if not ok then return false, "The game refused to change the macro " .. want .. "." end
@@ -100,14 +107,16 @@ function ns.MakeMacro(ability, primary, stances)
         pcall(EditMacro, index, short, nil, nil)
         want = short
     end
+    ns.unsaved = true
     return true, want
 end
 
 -- Returns true and the name of the macro that was deleted, or false and why not.
-function ns.DeleteMacro(ability, primary)
+function ns.DeleteMacro(full, short)
     if InCombatLockdown() then return false, "Macros can't be changed in combat." end
-    local index, name = ns.FindMacro(ability, primary)
+    local index, name = ns.FindMacro(full, short)
     if not index then return false, "There is no such macro." end
     DeleteMacro(index)
+    ns.unsaved = true
     return true, name
 end
