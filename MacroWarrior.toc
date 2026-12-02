@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: MacroWarrior
+## Notes: Stance macros for warriors. Pick the stance you stay in, and get one macro for every ability that needs a stance. /mw to open.
+## Author: PerfectionVR
+## Version: 1.0.0
+## X-License: MIT
+## X-Website: https://github.com/PerfectionVR/MacroWarrior
+## Category-enUS: Combat
+## SavedVariables: MacroWarriorDB
+## IconTexture: Interface\ICONS\Ability_Warrior_OffensiveStance
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Libs\LibSharedMedia-3.0\lib.xml
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Libs\AceGUI-3.0\AceGUI-3.0.xml
+
+# Each file does one job; they share through the addon's private table (see Core\Addon.lua).
+# Order matters: a file can only use what the files above it have set up.
+
+Core\Addon.lua
+
+# What a warrior can cast, and the stances it takes
+Data\Abilities.lua
+Core\Game.lua
+Core\Macros.lua
+
+# The window: the same themed look as RP Sheet
+UI\Tokens.lua
+UI\Themes.lua
+UI\Button.lua
+UI\WindowMinimize.lua
+UI\WindowRail.lua
+UI\Window.lua
+UI\Parts.lua
+UI\StancePage.lua
+UI\SettingsPage.lua
+UI\Main.lua
+UI\Minimap.lua
+
+Core\Startup.lua
